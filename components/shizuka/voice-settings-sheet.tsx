@@ -34,7 +34,7 @@ export function VoiceSettingsSheet({ voices, settings, onUpdateSettings, onTestV
               onChange={(e: React.ChangeEvent<HTMLSelectElement>) => onUpdateSettings?.({ voiceURI: e.target.value })}
               className="w-full rounded-lg border border-input bg-background px-3 py-2.5 text-sm focus:ring-2 focus:ring-ring outline-none"
             >
-              <option value="">Voz predeterminada</option>
+              <option value="">Voz predeterminada (Español)</option>
               {(voices ?? []).map((v: SpeechSynthesisVoice, i: number) => (
                 <option key={`${v?.voiceURI ?? ''}-${i}`} value={v?.voiceURI ?? ''}>
                   {v?.name ?? 'Sin nombre'} ({v?.lang ?? ''})
