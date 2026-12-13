@@ -23,7 +23,7 @@ export function VoiceSettingsSheet({ voices, settings, onUpdateSettings, onTestV
       </SheetTrigger>
       <SheetContent side="bottom" className="rounded-t-2xl max-h-[80vh] overflow-y-auto">
         <SheetHeader>
-          <SheetTitle className="text-lg font-display">⚙️ Configuración de Voz</SheetTitle>
+          <SheetTitle className="text-lg font-display">Configuración de Voz</SheetTitle>
         </SheetHeader>
         <div className="space-y-6 py-4">
           {/* Voice selector */}

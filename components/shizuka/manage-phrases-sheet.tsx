@@ -5,23 +5,21 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/co
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Plus, Trash2, Pencil, RotateCcw, Check, X } from 'lucide-react'
-import { CATEGORIES, Phrase, CategoryKey } from '@/lib/phrases'
+import { Phrase } from '@/lib/phrases'
 import { toast } from 'sonner'
 
 interface ManagePhrasesSheetProps {
   phrases: Phrase[]
-  onAdd: (text: string, category: string) => void
-  onEdit: (id: string, text: string, category: string) => void
+  onAdd: (text: string) => void
+  onEdit: (id: string, text: string) => void
   onDelete: (id: string) => void
   onReset: () => void
 }
 
 export function ManagePhrasesSheet({ phrases, onAdd, onEdit, onDelete, onReset }: ManagePhrasesSheetProps) {
   const [newText, setNewText] = useState('')
-  const [newCategory, setNewCategory] = useState<CategoryKey>('saludos')
   const [editingId, setEditingId] = useState<string | null>(null)
   const [editText, setEditText] = useState('')
-  const [editCategory, setEditCategory] = useState<CategoryKey>('saludos')
 
   const handleAdd = () => {
     const trimmed = newText?.trim?.() ?? ''
@@ -29,15 +27,14 @@ export function ManagePhrasesSheet({ phrases, onAdd, onEdit, onDelete, onReset }
       toast.error('Escribe una frase primero')
       return
     }
-    onAdd?.(trimmed, newCategory)
+    onAdd?.(trimmed)
     setNewText('')
-    toast.success('Frase agregada ✨')
+    toast.success('Frase agregada')
   }
 
   const startEdit = (phrase: Phrase) => {
     setEditingId(phrase?.id ?? null)
     setEditText(phrase?.text ?? '')
-    setEditCategory((phrase?.category as CategoryKey) ?? 'saludos')
   }
 
   const confirmEdit = () => {
@@ -47,7 +44,7 @@ export function ManagePhrasesSheet({ phrases, onAdd, onEdit, onDelete, onReset }
       toast.error('La frase no puede estar vacía')
       return
     }
-    onEdit?.(editingId, trimmed, editCategory)
+    onEdit?.(editingId, trimmed)
     setEditingId(null)
     toast.success('Frase actualizada')
   }
@@ -73,30 +70,21 @@ export function ManagePhrasesSheet({ phrases, onAdd, onEdit, onDelete, onReset }
       </SheetTrigger>
       <SheetContent side="bottom" className="rounded-t-2xl max-h-[85vh] overflow-y-auto">
         <SheetHeader>
-          <SheetTitle className="text-lg font-display">✏️ Gestionar Frases</SheetTitle>
+          <SheetTitle className="text-lg font-display">Gestionar Frases</SheetTitle>
         </SheetHeader>
         <div className="space-y-5 py-4">
           {/* Add new phrase */}
           <div className="space-y-3 p-3 bg-muted/50 rounded-xl">
             <p className="text-sm font-medium text-foreground">Agregar nueva frase</p>
-            <Input
-              value={newText}
-              onChange={(e: React.ChangeEvent<HTMLInputElement>) => setNewText(e.target.value)}
-              placeholder="Escribe tu frase..."
-              className="text-sm"
-              onKeyDown={(e: React.KeyboardEvent) => { if (e.key === 'Enter') handleAdd() }}
-            />
             <div className="flex gap-2">
-              <select
-                value={newCategory}
-                onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setNewCategory(e.target.value as CategoryKey)}
-                className="flex-1 rounded-lg border border-input bg-background px-3 py-2 text-sm"
-              >
-                {CATEGORIES.map((c: { key: CategoryKey; label: string; emoji: string }) => (
-                  <option key={c.key} value={c.key}>{c.emoji} {c.label}</option>
-                ))}
-              </select>
-              <Button onClick={handleAdd} size="sm" className="gap-1 cursor-pointer">
+              <Input
+                value={newText}
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setNewText(e.target.value)}
+                placeholder="Escribe tu frase..."
+                className="flex-1 text-sm"
+                onKeyDown={(e: React.KeyboardEvent) => { if (e.key === 'Enter') handleAdd() }}
+              />
+              <Button onClick={handleAdd} size="sm" className="gap-1 cursor-pointer h-10">
                 <Plus className="w-4 h-4" /> Agregar
               </Button>
             </div>
@@ -115,15 +103,6 @@ export function ManagePhrasesSheet({ phrases, onAdd, onEdit, onDelete, onReset }
                         onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEditText(e.target.value)}
                         className="flex-1 text-sm h-8"
                       />
-                      <select
-                        value={editCategory}
-                        onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setEditCategory(e.target.value as CategoryKey)}
-                        className="rounded border border-input bg-background px-2 py-1 text-xs"
-                      >
-                        {CATEGORIES.map((c: { key: CategoryKey; label: string; emoji: string }) => (
-                          <option key={c.key} value={c.key}>{c.emoji}</option>
-                        ))}
-                      </select>
                       <Button size="icon" variant="ghost" onClick={confirmEdit} className="h-8 w-8 text-green-600 cursor-pointer">
                         <Check className="w-4 h-4" />
                       </Button>
