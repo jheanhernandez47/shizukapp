@@ -2,8 +2,8 @@ import type { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Voz de Shizuka',
-    short_name: 'Shizuka',
+    name: 'ShizukApp',
+    short_name: 'ShizukApp',
     description: 'App de texto a voz inspirada en Shizuka — comunícate con frases predefinidas',
     start_url: '/',
     display: 'standalone',

@@ -14,7 +14,7 @@ const siteUrl =
   (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000')
 
 export const metadata: Metadata = {
-  title: 'Voz de Shizuka',
+  title: 'ShizukApp',
   description: 'App de texto a voz inspirada en la aplicacion de Shizuka-chan',
   manifest: '/manifest.webmanifest',
   icons: {
@@ -23,13 +23,13 @@ export const metadata: Metadata = {
     apple: '/icon-192.png',
   },
   openGraph: {
-    title: 'Voz de Shizuka',
+    title: 'ShizukApp',
     description: 'App de texto a voz inspirada en la aplicacion de Shizuka-chan',
     images: ['/og-image.png'],
   },
   appleWebApp: {
     capable: true,
-    title: 'Voz de Shizuka',
+    title: 'ShizukApp',
   },
   metadataBase: new URL(siteUrl),
 }
